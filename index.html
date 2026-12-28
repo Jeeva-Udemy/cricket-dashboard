@@ -119,6 +119,13 @@ th{color:var(--mut);font-weight:700;font-size:13px}
 .no{color:var(--gt);font-weight:700}.out{color:var(--mut)}
 #rankT th:nth-child(1),#rankT td:nth-child(1){width:44px;min-width:44px;max-width:44px;padding-left:4px;padding-right:4px;text-align:center}
 #rankT th:nth-child(2),#rankT td:nth-child(2){position:sticky;left:44px;background:var(--card);z-index:1;text-align:left}
+/* long names and team lists wrap, so the numbers always keep their room */
+#rankT th:nth-child(2),#rankT td:nth-child(2){white-space:normal;overflow-wrap:break-word;min-width:104px}
+#rankT tr:hover td{background:var(--hov)}
+@media(max-width:1023px){#rankT th,#rankT td{padding:8px 5px}}
+@media(max-width:600px){#rankT{font-size:14px}#rankT th{font-size:12px}
+#rankT th:nth-child(1),#rankT td:nth-child(1){width:32px;min-width:32px;max-width:32px;padding:8px 0}
+#rankT th:nth-child(2),#rankT td:nth-child(2){left:32px;min-width:92px}}
 #rankT .hl{font-weight:900;color:var(--ink)}
 #rankT th.hl{color:var(--acc)}
 .rk{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:13px;font-weight:700;font-size:13px}
@@ -694,7 +701,7 @@ function renderRank(C=compute()){
   $("#q").style.display=perf?"none":"";
   $("#rankT").dataset.s=sortBy;
   $("#rankT").innerHTML=`<tr><th>#</th><th>Player</th>${cols.map(c=>`<th class="${c[2]?"hl":""}">${c[0]}</th>`).join("")}</tr>`
-    +rows.map((p,i)=>`<tr><td><span class="rk${i===0&&!q?" r1":""}">${i+1}</span></td><td>${esc(p.n)}<br><small style="color:var(--mut)">${esc(p.tl.join(", "))}</small>${p.aka.length?`<br><small style="color:var(--acc)">Also: ${esc(p.aka.join(", "))}</small>`:""}</td>${cols.map(c=>`<td class="${c[2]?"hl":""}">${c[1](p)}</td>`).join("")}</tr>`).join("")
+    +rows.map((p,i)=>`<tr><td><span class="rk${i===0&&!q?" r1":""}">${i+1}</span></td><td>${esc(p.n)}<br><small style="color:var(--mut)">${esc(p.tl.join(", "))}</small></td>${cols.map(c=>`<td class="${c[2]?"hl":""}">${c[1](p)}</td>`).join("")}</tr>`).join("")
     +(rows.length?"":`<tr><td colspan="${cols.length+2}" class="empty" style="text-align:center">No players found.</td></tr>`);
   window._P=C;
 }
